@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# A-Mart
 
-## Getting Started
+Fashion e-commerce storefront built with the Next.js App Router and TypeScript. Catalog browsing by category and brand, product pages, cart, wishlist, order history, and credentials sign-in.
 
-First, run the development server:
+**Live demo:** https://a-mart-murex.vercel.app
+
+## Features
+
+- **Catalog.** Products, categories and brands on dynamic routes (`/products/[productId]`, `/categories/[categoryId]`, `/brands/[brandId]`), with route-level loading skeletons.
+- **Cart and checkout.** Cart page, add-to-cart as a server action, a checkout session component, and an orders page.
+- **Accounts.** NextAuth credentials provider (`app/api/auth/[...nextauth]`), register and login forms validated with React Hook Form and Zod, profile page backed by server actions.
+- **Wishlist.** Client component with a server action and its own error handling.
+- **UI.** Tailwind CSS v4 with shadcn/Radix primitives, Embla carousel, responsive navbar and footer, plus 15 static pages (about, careers, shipping, returns, size guide, track order, policies).
+- **Formatting.** Prices formatted as EGP with `Intl.NumberFormat` (`Helpers/formatCurrency.ts`).
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · shadcn/Radix UI · NextAuth · React Hook Form + Zod · Embla Carousel
+
+## Data
+
+Product and account data come from the public Route e-commerce API (`ecommerce.routemisr.com/api/v1`), called from server components, server actions and the NextAuth credentials provider. Because it is a shared training API, the demo's cart and orders are not private data.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open http://localhost:3000. No environment variables are required.
